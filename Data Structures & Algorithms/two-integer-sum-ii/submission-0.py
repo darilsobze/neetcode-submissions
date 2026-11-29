@@ -1,13 +1,11 @@
 class Solution:
     def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        first=0
-        second=1
-        while first<second:
-            if numbers[first] + numbers[second] == target:
-                break
-            elif numbers[first] + numbers[second] < target:
-                first+=1
-                second+=1
+        left=0
+        right=len(numbers)-1
+        while left<right:
+            if numbers[left] + numbers[right] == target:
+                return [left+1, right+1]
+            elif numbers[left]+ numbers[right] < target:
+                left+=1
             else:
-                first-=1
-        return [first+1, second+1]
+                right-=1
