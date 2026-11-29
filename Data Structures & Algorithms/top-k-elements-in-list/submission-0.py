@@ -1,17 +1,15 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        times ={}
-        for i in range(len(nums)):
-            times[nums[i]] = times.get(nums[i], 0) + 1
-        result = []
+        count={}
+        for num in nums:
+            count[num]= count.get(num,0)+1
+        arr=[]
+        for num in count:
+            arr.append((count[num], num))
+        arr.sort()
+        result=[]
         while k>0:
-            top=0
-            for num in times:
-                if times[num] > top:
-                    top= times[num]
-                    number_top = num
-            result = result + [number_top]
-            times[number_top]=0
+            result.append(arr.pop()[1])
             k-=1
         return result
         
