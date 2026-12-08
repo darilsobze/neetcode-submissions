@@ -1,14 +1,14 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        left = 0
-        right = 1
-        maxP=0
-        while(right<len(prices)):
-            if prices[left] < prices[right]:
-                profit= prices[right] - prices[left]
-                maxP= max(maxP, profit)
+        buy_day=0
+        max_profit=0
+        for sell_day in range(1,len(prices)):
+            if prices[sell_day] > prices[buy_day]:
+                curr_profit = prices[sell_day] - prices[buy_day]
+                max_profit= max(max_profit, curr_profit)
             else:
-                left=right
-            right = right +1
-        return maxP
+                buy_day= sell_day
+             
+        return max_profit
+
             
